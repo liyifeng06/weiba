@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宠物服务 · 尾巴来信</title>
+  <link rel="icon" href="images/paw.svg">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+  <script defer src="js/script.js"></script>
+  <meta name="description" content="读一封毛孩子寄来的信，抽一张缘分签，收藏你喜欢的小伙伴。尾巴来信是一个宠物主题的个人网页作品。">
+  <meta property="og:title" content="宠物服务 · 尾巴来信">
+  <meta property="og:description" content="读一封毛孩子寄来的信，抽一张缘分签，收藏你喜欢的小伙伴。尾巴来信是一个宠物主题的个人网页作品。">
+  <meta property="og:image" content="https://liyifeng06.github.io/weiba/images/hero.jpg">
+  <meta property="og:url" content="https://liyifeng06.github.io/weiba/category.html">
+  <meta property="og:type" content="website">
+  <script>try{if(localStorage.getItem('tail-night')==='1')document.documentElement.classList.add('night')}catch{}</script>
+  <link rel="stylesheet" href="css/mail.css">
+  <script defer src="js/mail.js"></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" width="0" height="0">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M8 14h1m5 0h1m-7 3h1"/></symbol>
+  </svg>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="site-top">
+    <nav class="navbar navbar-expand-lg container" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="尾巴来信首页"><img src="images/logo.svg" alt=""><span>尾巴来信<small>TAIL LETTER</small></span></a>
+      <ul id="main-menu" class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+        <li class="nav-item"><a class="nav-link" href="list.html">萌宠中心</a></li>
+        <li class="nav-item"><a class="nav-link" href="category.html" aria-current="page">宠物服务</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">宠物商城</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">养宠百科</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">关于我们</a></li>
+      </ul>
+      <a class="btn btn-primary booking" href="contact.html"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>预约到店</a>
+      <button id="moon" type="button" aria-label="夜间模式" aria-pressed="false">☾</button>
+      <button type="button" class="navbar-toggler" aria-controls="main-menu" aria-expanded="false" aria-label="展开导航"><span></span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="page-head container">
+      <p class="eyebrow">Pet services</p>
+      <h1>服务中心</h1>
+      <p>洗个澡、住几晚，或是来认识一位新朋友。</p>
+    </header>
+    <section class="container" aria-label="服务分类">
+      <div class="row" id="service-list">
+        <article class="col-md-4">
+          <a class="card service-card" href="grooming.html">
+            <img decoding="async" class="card-img-top" src="images/groom.jpg" alt="正在享受泡泡浴的小狗">
+            <div class="card-body">
+              <h2>日常洗护</h2>
+              <p>从梳开打结的毛发，到洗净、吹干、整理脚底毛，按毛孩子的体型和毛发长度估算一次洗护的费用。</p>
+              <span>估算洗护费用 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+            </div>
+          </a>
+        </article>
+        <article class="col-md-4">
+          <a class="card service-card" href="boarding.html">
+            <img decoding="async" class="card-img-top" src="images/lodge.jpg" alt="铺着柔软睡垫的寄养房间">
+            <div class="card-body">
+              <h2>安心寄养</h2>
+              <p>出门几天，给狗狗留一间自己的卧室。带来熟悉的小毯子，写下平时的散步时间和吃饭习惯。</p>
+              <span>看看寄养房间 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+            </div>
+          </a>
+        </article>
+        <article class="col-md-4">
+          <a class="card service-card" href="list.html">
+            <img decoding="async" class="card-img-top" src="images/meet.jpg" alt="伸手轻轻抚摸狗狗的脑袋">
+            <div class="card-body">
+              <h2>萌宠见面</h2>
+              <p>翻一翻毛孩子寄来的明信片，看看谁喜欢安静陪伴，谁总是精力满满。挑个周末，来店里慢慢认识它。</p>
+              <span>去读萌宠来信 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+            </div>
+          </a>
+        </article>
+        <article class="col-md-4">
+          <a class="card service-card" href="grooming.html?plan=style">
+            <img decoding="async" class="card-img-top" src="images/trim.jpg" alt="正在整理卷毛的贵宾犬">
+            <div class="card-body">
+              <h2>造型修剪</h2>
+              <p>想修一修圆圆的脸颊，还是保留蓬松的小尾巴？带一张喜欢的造型照片来，先和美容师聊聊细节。</p>
+              <span>了解造型套餐 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+            </div>
+          </a>
+        </article>
+        <article class="col-md-4">
+          <a class="card service-card" href="boarding.html?room=cat">
+            <img decoding="async" loading="lazy" class="card-img-top" src="images/catroom.jpg" alt="设有猫爬架的猫咪寄养空间">
+            <div class="card-body">
+              <h2>猫咪小屋</h2>
+              <p>喜欢爬高的猫咪有了专属角落。独立猫屋里有爬架和休息区，还可以带上它在家常用的玩具。</p>
+              <span>估算入住费用 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+            </div>
+          </a>
+        </article>
+        <article class="col-md-4">
+          <a class="card service-card" href="shop.html">
+            <img decoding="async" loading="lazy" class="card-img-top" src="images/shelf.jpg" alt="陈列着宠物用品的原木货架">
+            <div class="card-body">
+              <h2>好物选购</h2>
+              <p>从第一只食碗到午睡的小窝，按毛孩子的生活习惯挑选用品。提前列好清单，逛店时少些纠结。</p>
+              <span>逛逛宠物商城 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+            </div>
+          </a>
+        </article>
+      </div>
+      <nav id="service-pages" aria-label="服务分页" hidden>
+        <ul class="pagination justify-content-center">
+          <li class="page-item"><a class="page-link" href="category.html?page=1" aria-label="第 1 页">1</a></li>
+          <li class="page-item"><a class="page-link" href="category.html?page=2" aria-label="第 2 页">2</a></li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="index.html" class="brand" aria-label="尾巴来信首页"><img src="images/logo.svg" alt=""><span>尾巴来信<small>TAIL LETTER</small></span></a>
+      <div>
+        <nav aria-label="页脚导航">
+          <a href="about.html">关于我们</a>
+          <a href="contact.html">联系预约</a>
+          <a href="list.html#saved">我的收藏</a>
+          <a href="blog.html">养宠百科</a>
+        </nav>
+        <p>hello@tailletter.example　<span>每日 10:00 – 20:00</span></p>
+        <small>© 2026 TAIL LETTER　个人作品 · 仅供展示</small>
+      </div>
+      <img decoding="async" loading="lazy" class="signature" src="images/sign.jpg" alt="小猫小狗从信封里探出脑袋">
+    </div>
+  </footer>
+  <button type="button" class="to-top" aria-label="回到顶部" hidden><svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg></button>
+  <div id="feedback" role="status" aria-live="polite"></div>
+</body>
+</html>

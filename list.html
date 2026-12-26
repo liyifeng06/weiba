@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>萌宠中心 · 尾巴来信</title>
+  <link rel="icon" href="images/paw.svg">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+  <script defer src="js/script.js"></script>
+  <meta name="description" content="读一封毛孩子寄来的信，抽一张缘分签，收藏你喜欢的小伙伴。尾巴来信是一个宠物主题的个人网页作品。">
+  <meta property="og:title" content="萌宠中心 · 尾巴来信">
+  <meta property="og:description" content="读一封毛孩子寄来的信，抽一张缘分签，收藏你喜欢的小伙伴。尾巴来信是一个宠物主题的个人网页作品。">
+  <meta property="og:image" content="https://liyifeng06.github.io/weiba/images/hero.jpg">
+  <meta property="og:url" content="https://liyifeng06.github.io/weiba/list.html">
+  <meta property="og:type" content="website">
+  <script>try{if(localStorage.getItem('tail-night')==='1')document.documentElement.classList.add('night')}catch{}</script>
+  <link rel="stylesheet" href="css/mail.css">
+  <script defer src="js/mail.js"></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" width="0" height="0">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 6-1 12 6 18-1 26 5 21 12Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M8 14h1m5 0h1m-7 3h1"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM3 7l9 6 9-6"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><path d="M6 18c0-3 4-7 6-7s6 4 6 7c0 5-4 2-6 2s-6 3-6-2ZM4 8a1.6 2.3 0 1 0 .1 0ZM9 3a1.6 2.4 0 1 0 .1 0ZM15 3a1.6 2.4 0 1 0 .1 0ZM20 8a1.6 2.3 0 1 0 .1 0Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="site-top">
+    <nav class="navbar navbar-expand-lg container" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="尾巴来信首页"><img src="images/logo.svg" alt=""><span>尾巴来信<small>TAIL LETTER</small></span></a>
+      <ul id="main-menu" class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+        <li class="nav-item"><a class="nav-link" href="list.html" aria-current="page">萌宠中心</a></li>
+        <li class="nav-item"><a class="nav-link" href="category.html">宠物服务</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">宠物商城</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">养宠百科</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">关于我们</a></li>
+      </ul>
+      <a class="btn btn-primary booking" href="contact.html"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>预约到店</a>
+      <button id="moon" type="button" aria-label="夜间模式" aria-pressed="false">☾</button>
+      <button type="button" class="navbar-toggler" aria-controls="main-menu" aria-expanded="false" aria-label="展开导航"><span></span></button>
+    </nav>
+  </header>
+
+  <main id="main" class="pet-list">
+    <header class="page-head container">
+      <p class="eyebrow">Pet letters</p>
+      <h1>萌宠中心</h1>
+      <p>拆开一封来信，遇见喜欢的它。点亮爱心邮票，就能把信收藏起来。</p>
+    </header>
+    <section class="container" aria-label="萌宠来信">
+      <div class="pet-toolbar" tabindex="-1">
+        <nav class="pet-tabs" aria-label="筛选萌宠">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="dogs" aria-pressed="false">狗狗</button>
+          <button type="button" data-filter="cats" aria-pressed="false">猫咪</button>
+          <button type="button" data-filter="saved" aria-pressed="false" id="saved"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>我的收藏</button>
+        </nav>
+        <button class="btn btn-outline-primary" type="button" aria-expanded="false" aria-controls="match">
+          <svg class="icon" aria-hidden="true"><use href="#i-paw"></use></svg> 萌宠匹配测试
+        </button>
+      </div>
+      <form id="match" class="pet-match" hidden>
+        <h2>哪封来信更适合你？</h2>
+        <div class="row align-items-end">
+          <div class="col-sm-4 col-lg-3">
+            <label for="pet-kind">更想认识谁？</label>
+            <select id="pet-kind" class="form-control" name="kind">
+              <option value="">猫狗都喜欢</option>
+              <option value="dogs">狗狗</option>
+              <option value="cats">猫咪</option>
+            </select>
+          </div>
+          <div class="col-sm-4 col-lg-3">
+            <label for="pet-habit">喜欢怎样相处？</label>
+            <select id="pet-habit" class="form-control" name="habit">
+              <option value="quiet">安静相伴</option>
+              <option value="play">寻宝游戏</option>
+              <option value="active">追逐玩耍</option>
+            </select>
+          </div>
+          <div class="col-sm-4 col-lg-3">
+            <label for="pet-budget">购宠预算是多少？</label>
+            <select id="pet-budget" class="form-control" name="budget">
+              <option value="">暂时不限</option>
+              <option value="2000">2,000 元以内</option>
+              <option value="3000">3,000 元以内</option>
+              <option value="4000">4,000 元以内</option>
+            </select>
+          </div>
+          <div class="col-lg-3">
+            <button class="btn btn-primary btn-block" type="submit">查看匹配结果 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+        </div>
+        <p class="pet-match-result" role="status"></p>
+      </form>
+      <p class="pet-results sr-only" role="status"></p>
+      <div class="row pet-shelf">
+        <div class="col-sm-6 col-lg-3" data-kind="dogs" data-habit="active" data-price="2680">
+          <article class="card pet-letter">
+            <a href="detail.html?pet=1">
+              <div class="letter-photo">
+                <img decoding="async" loading="lazy" src="images/pet-1.jpg" alt="柯基犬布丁的肖像">
+              </div>
+              <div class="letter-caption">
+                <h2>布丁<small>柯基犬</small></h2>
+                <p class="letter-meta">6 个月 · 男孩<span>¥2680</span></p>
+                <p>我能从一堆玩具里挑出那颗旧橡胶球。你把球轻轻滚远，我就摇着屁股追上去，再把它推回你脚边。</p>
+                <span class="letter-link">读我的信 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              </div>
+            </a>
+            <button type="button" class="stamp-heart" data-favorite="1" aria-label="收藏布丁" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3" data-kind="cats" data-habit="quiet" data-price="3680">
+          <article class="card pet-letter">
+            <a href="detail.html?pet=2">
+              <div class="letter-photo">
+                <img decoding="async" loading="lazy" src="images/pet-2.jpg" alt="布偶猫奶糖的肖像">
+              </div>
+              <div class="letter-caption">
+                <h2>奶糖<small>布偶猫</small></h2>
+                <p class="letter-meta">8 个月 · 女孩<span>¥3680</span></p>
+                <p>我最喜欢窗帘边的那小块阳光。等你坐下翻书，我会把爪子搭在书角，悄悄把自己的位置挪近一点。</p>
+                <span class="letter-link">读我的信 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              </div>
+            </a>
+            <button type="button" class="stamp-heart" data-favorite="2" aria-label="收藏奶糖" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3" data-kind="dogs" data-habit="play" data-price="2280">
+          <article class="card pet-letter">
+            <a href="detail.html?pet=3">
+              <div class="letter-photo">
+                <img decoding="async" loading="lazy" src="images/pet-3.jpg" alt="贵宾犬卷卷的肖像">
+              </div>
+              <div class="letter-caption">
+                <h2>卷卷<small>贵宾犬</small></h2>
+                <p class="letter-meta">5 个月 · 女孩<span>¥2280</span></p>
+                <p>一听到你说“藏好啦”，我就知道游戏开始了。沙发背后、毯子底下，每个地方都得用小鼻子仔细查一遍。</p>
+                <span class="letter-link">读我的信 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              </div>
+            </a>
+            <button type="button" class="stamp-heart" data-favorite="3" aria-label="收藏卷卷" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3" data-kind="cats" data-habit="quiet" data-price="2980">
+          <article class="card pet-letter">
+            <a href="detail.html?pet=4">
+              <div class="letter-photo">
+                <img decoding="async" loading="lazy" src="images/pet-4.jpg" alt="英短猫团子的肖像">
+              </div>
+              <div class="letter-caption">
+                <h2>团子<small>英短猫</small></h2>
+                <p class="letter-meta">10 个月 · 男孩<span>¥2980</span></p>
+                <p>我的工作是守着沙发扶手。听到你回家的脚步声，我会慢慢伸个懒腰，再走到门边用尾巴碰一碰你。</p>
+                <span class="letter-link">读我的信 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              </div>
+            </a>
+            <button type="button" class="stamp-heart" data-favorite="4" aria-label="收藏团子" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3" data-kind="dogs" data-habit="active" data-price="3280">
+          <article class="card pet-letter">
+            <a href="detail.html?pet=5">
+              <div class="letter-photo">
+                <img src="images/pet-5.jpg" alt="金毛犬小麦的肖像" loading="lazy">
+              </div>
+              <div class="letter-caption">
+                <h2>小麦<small>金毛犬</small></h2>
+                <p class="letter-meta">7 个月 · 男孩<span>¥3280</span></p>
+                <p>每次散步回来，我都要叼起门边的布鸭子，挨个向家里人打招呼。你愿意陪我去发现下一条小路吗？</p>
+                <span class="letter-link">读我的信 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              </div>
+            </a>
+            <button type="button" class="stamp-heart" data-favorite="5" aria-label="收藏小麦" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3" data-kind="cats" data-habit="play" data-price="980">
+          <article class="card pet-letter">
+            <a href="detail.html?pet=6">
+              <div class="letter-photo">
+                <img src="images/pet-6.jpg" alt="橘白猫橙子的肖像" loading="lazy">
+              </div>
+              <div class="letter-caption">
+                <h2>橙子<small>橘白猫</small></h2>
+                <p class="letter-meta">9 个月 · 女孩<span>¥980</span></p>
+                <p>再漂亮的猫窝也比不上新来的纸箱。给我留个小窗口吧，我要藏在里面，等你下班时突然探出脑袋。</p>
+                <span class="letter-link">读我的信 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              </div>
+            </a>
+            <button type="button" class="stamp-heart" data-favorite="6" aria-label="收藏橙子" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3" data-kind="dogs" data-habit="quiet" data-price="1980">
+          <article class="card pet-letter">
+            <a href="detail.html?pet=7">
+              <div class="letter-photo">
+                <img src="images/pet-7.jpg" alt="比熊犬云朵的肖像" loading="lazy">
+              </div>
+              <div class="letter-caption">
+                <h2>云朵<small>比熊犬</small></h2>
+                <p class="letter-meta">6 个月 · 女孩<span>¥1980</span></p>
+                <p>我总爱把小毯子拖到椅子旁，垫好以后就等着听你说话。就算你念的是购物清单，我也会认真听完。</p>
+                <span class="letter-link">读我的信 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              </div>
+            </a>
+            <button type="button" class="stamp-heart" data-favorite="7" aria-label="收藏云朵" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3" data-kind="cats" data-habit="active" data-price="880">
+          <article class="card pet-letter">
+            <a href="detail.html?pet=8">
+              <div class="letter-photo">
+                <img src="images/pet-8.jpg" alt="奶牛猫墨点的肖像" loading="lazy">
+              </div>
+              <div class="letter-caption">
+                <h2>墨点<small>奶牛猫</small></h2>
+                <p class="letter-meta">7 个月 · 男孩<span>¥880</span></p>
+                <p>我会沿着猫爬架悄悄靠近那根羽毛。等它刚好从眼前掠过，我就伸出一只小白爪，稳稳地接住它。</p>
+                <span class="letter-link">读我的信 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              </div>
+            </a>
+            <button type="button" class="stamp-heart" data-favorite="8" aria-label="收藏墨点" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button>
+          </article>
+        </div>
+      </div>
+      <aside class="empty-letters" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+        <h2>收藏夹里还没有来信</h2>
+        <p>在照片右上角点一下爱心邮票，就能把喜欢的萌宠留在这里。</p>
+        <button type="button" class="btn btn-outline-primary" data-filter="all">浏览全部来信</button>
+      </aside>
+      <nav class="pet-pages" aria-label="来信分页" hidden>
+        <ul class="pagination justify-content-center">
+          <li class="page-item"><button type="button" data-page="1" class="page-link" aria-label="上一页"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button></li>
+          <li class="page-item"><button type="button" data-page="1" class="page-link" aria-label="第 1 页">1</button></li>
+          <li class="page-item"><button type="button" data-page="2" class="page-link" aria-label="第 2 页">2</button></li>
+          <li class="page-item"><button type="button" data-page="2" class="page-link" aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></li>
+        </ul>
+      </nav>
+      <p class="pet-note">宠物档案与价格均为展示示例。见面前，别忘了和家人一起考虑陪伴时间与长期照护开支。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="index.html" class="brand" aria-label="尾巴来信首页"><img src="images/logo.svg" alt=""><span>尾巴来信<small>TAIL LETTER</small></span></a>
+      <div>
+        <nav aria-label="页脚导航">
+          <a href="about.html">关于我们</a>
+          <a href="contact.html">联系预约</a>
+          <a href="list.html#saved">我的收藏</a>
+          <a href="blog.html">养宠百科</a>
+        </nav>
+        <p>hello@tailletter.example　<span>每日 10:00 – 20:00</span></p>
+        <small>© 2026 TAIL LETTER　个人作品 · 仅供展示</small>
+      </div>
+      <img decoding="async" loading="lazy" class="signature" src="images/sign.jpg" alt="小猫小狗从信封里探出脑袋">
+    </div>
+  </footer>
+  <button type="button" class="to-top" aria-label="回到顶部" hidden><svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg></button>
+  <div id="feedback" role="status" aria-live="polite"></div>
+</body>
+</html>

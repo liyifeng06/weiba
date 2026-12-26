@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>洗护美容 · 尾巴来信</title>
+  <link rel="icon" href="images/paw.svg">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+  <script defer src="js/script.js"></script>
+  <meta name="description" content="读一封毛孩子寄来的信，抽一张缘分签，收藏你喜欢的小伙伴。尾巴来信是一个宠物主题的个人网页作品。">
+  <meta property="og:title" content="洗护美容 · 尾巴来信">
+  <meta property="og:description" content="读一封毛孩子寄来的信，抽一张缘分签，收藏你喜欢的小伙伴。尾巴来信是一个宠物主题的个人网页作品。">
+  <meta property="og:image" content="https://liyifeng06.github.io/weiba/images/hero.jpg">
+  <meta property="og:url" content="https://liyifeng06.github.io/weiba/grooming.html">
+  <meta property="og:type" content="website">
+  <script>try{if(localStorage.getItem('tail-night')==='1')document.documentElement.classList.add('night')}catch{}</script>
+  <link rel="stylesheet" href="css/mail.css">
+  <script defer src="js/mail.js"></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" width="0" height="0">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M8 14h1m5 0h1m-7 3h1"/></symbol>
+  </svg>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="site-top">
+    <nav class="navbar navbar-expand-lg container" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="尾巴来信首页"><img src="images/logo.svg" alt=""><span>尾巴来信<small>TAIL LETTER</small></span></a>
+      <ul id="main-menu" class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+        <li class="nav-item"><a class="nav-link" href="list.html">萌宠中心</a></li>
+        <li class="nav-item"><a class="nav-link" href="category.html" aria-current="true">宠物服务</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">宠物商城</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">养宠百科</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">关于我们</a></li>
+      </ul>
+      <a class="btn btn-primary booking" href="contact.html"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>预约到店</a>
+      <button id="moon" type="button" aria-label="夜间模式" aria-pressed="false">☾</button>
+      <button type="button" class="navbar-toggler" aria-controls="main-menu" aria-expanded="false" aria-label="展开导航"><span></span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="page-head container">
+      <p class="eyebrow">Bath &amp; grooming</p>
+      <h1>洗护美容</h1>
+      <p>从一场泡泡浴开始，带一团蓬松回家。</p>
+    </header>
+    <div class="container">
+      <div class="row align-items-start">
+        <section class="col-lg-6 service-guide" aria-labelledby="groom-guide">
+          <img decoding="async" src="images/groom.jpg" alt="小狗在浴盆里洗着泡泡浴" id="groom-photo">
+          <h2 id="groom-guide">今天想怎么打理？</h2>
+          <p>基础洗护包含梳毛、洗浴、吹干和脚底毛整理。造型套餐还会按你喜欢的长度修剪毛发，欢迎带着参考照片来。</p>
+        </section>
+        <div class="col-lg-6">
+          <form id="groom-quote" class="service-form" action="contact.html" method="get">
+            <input type="hidden" name="service" value="grooming">
+            <h2>洗护费用估算</h2>
+            <fieldset class="service-choice">
+              <legend>谁来洗澡？</legend>
+              <label><input class="sr-only" type="radio" name="species" value="dog" checked><span>狗狗</span></label>
+              <label><input class="sr-only" type="radio" name="species" value="cat"><span>猫咪</span></label>
+            </fieldset>
+            <div class="service-fields">
+              <div>
+                <label for="groom-size">体型</label>
+                <select class="form-control" id="groom-size" name="size">
+                  <option value="small">小型（≤ 10 kg）</option>
+                  <option value="medium">中型（10–25 kg）</option>
+                  <option value="large">大型（&gt; 25 kg）</option>
+                </select>
+              </div>
+              <div>
+                <label for="groom-coat">毛发长度</label>
+                <select class="form-control" id="groom-coat" name="coat">
+                  <option value="short">短毛</option>
+                  <option value="long">长毛（加 30 元）</option>
+                </select>
+              </div>
+            </div>
+            <fieldset class="service-choice">
+              <legend>服务套餐</legend>
+              <label><input class="sr-only" type="radio" name="plan" value="bath" checked><span>基础洗护</span></label>
+              <label><input class="sr-only" type="radio" name="plan" value="style"><span>洗护＋造型</span></label>
+            </fieldset>
+            <div class="service-total" aria-live="polite" aria-atomic="true">
+              <span>单次参考价</span>
+              <output id="groom-total">¥69</output>
+              <p id="groom-detail">基础洗护 69 元</p>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">预约洗护 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="index.html" class="brand" aria-label="尾巴来信首页"><img src="images/logo.svg" alt=""><span>尾巴来信<small>TAIL LETTER</small></span></a>
+      <div>
+        <nav aria-label="页脚导航">
+          <a href="about.html">关于我们</a>
+          <a href="contact.html">联系预约</a>
+          <a href="list.html#saved">我的收藏</a>
+          <a href="blog.html">养宠百科</a>
+        </nav>
+        <p>hello@tailletter.example　<span>每日 10:00 – 20:00</span></p>
+        <small>© 2026 TAIL LETTER　个人作品 · 仅供展示</small>
+      </div>
+      <img decoding="async" loading="lazy" class="signature" src="images/sign.jpg" alt="小猫小狗从信封里探出脑袋">
+    </div>
+  </footer>
+  <button type="button" class="to-top" aria-label="回到顶部" hidden><svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg></button>
+  <div id="feedback" role="status" aria-live="polite"></div>
+</body>
+</html>

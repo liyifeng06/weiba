@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宠物商城 · 尾巴来信</title>
+  <link rel="icon" href="images/paw.svg">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+  <script defer src="js/script.js"></script>
+  <meta name="description" content="读一封毛孩子寄来的信，抽一张缘分签，收藏你喜欢的小伙伴。尾巴来信是一个宠物主题的个人网页作品。">
+  <meta property="og:title" content="宠物商城 · 尾巴来信">
+  <meta property="og:description" content="读一封毛孩子寄来的信，抽一张缘分签，收藏你喜欢的小伙伴。尾巴来信是一个宠物主题的个人网页作品。">
+  <meta property="og:image" content="https://liyifeng06.github.io/weiba/images/hero.jpg">
+  <meta property="og:url" content="https://liyifeng06.github.io/weiba/shop.html">
+  <meta property="og:type" content="website">
+  <script>try{if(localStorage.getItem('tail-night')==='1')document.documentElement.classList.add('night')}catch{}</script>
+  <link rel="stylesheet" href="css/mail.css">
+  <script defer src="js/mail.js"></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" width="0" height="0">
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-10H6M10 20a1 1 0 1 0 0 .1M19 20a1 1 0 1 0 0 .1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M8 14h1m5 0h1m-7 3h1"/></symbol>
+  </svg>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="site-top">
+    <nav class="navbar navbar-expand-lg container" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="尾巴来信首页"><img src="images/logo.svg" alt=""><span>尾巴来信<small>TAIL LETTER</small></span></a>
+      <ul id="main-menu" class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+        <li class="nav-item"><a class="nav-link" href="list.html">萌宠中心</a></li>
+        <li class="nav-item"><a class="nav-link" href="category.html">宠物服务</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html" aria-current="page">宠物商城</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">养宠百科</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">关于我们</a></li>
+      </ul>
+      <a class="btn btn-primary booking" href="contact.html"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>预约到店</a>
+      <button id="moon" type="button" aria-label="夜间模式" aria-pressed="false">☾</button>
+      <button type="button" class="navbar-toggler" aria-controls="main-menu" aria-expanded="false" aria-label="展开导航"><span></span></button>
+    </nav>
+  </header>
+
+  <main id="main" class="collection" data-collection="shop">
+    <header class="page-head container">
+      <p class="eyebrow">TAIL LETTER SHOP</p>
+      <h1>宠物商城</h1>
+      <p>从早饭的小碗，到午睡的软窝，挑一件陪它过日子的小物。</p>
+    </header>
+    <div class="container">
+      <div class="collection-toolbar">
+        <div class="collection-tabs" role="group" aria-label="商品分类">
+          <button type="button" aria-pressed="true" data-group="">全部</button>
+          <button type="button" aria-pressed="false" data-group="吃喝">吃喝</button>
+          <button type="button" aria-pressed="false" data-group="玩耍">玩耍</button>
+          <button type="button" aria-pressed="false" data-group="日用">日用</button>
+        </div>
+        <button class="btn btn-dark cart-launch" type="button" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg> 购物车 <span class="cart-count">0</span>
+        </button>
+      </div>
+      <div class="row">
+        <div class="col-6 col-lg-3 collection-tile" data-kind="吃喝">
+          <article class="card goods-card" id="bowl" data-item="bowl">
+            <div class="collection-photo">
+              <img decoding="async" src="images/product-1.jpg" alt="陶瓷食碗">
+            </div>
+            <div class="collection-content">
+              <h2><a class="stretched-link" href="#bowl" aria-haspopup="dialog">陶瓷食碗</a></h2>
+              <p>宽口浅底的小食碗，厚实的底座让它稳稳待在餐垫上。内壁光滑，吃完饭后也方便清洗。</p>
+              <p hidden>暖橘釉面 · 300 mL。上口直径 14 cm，高 5 cm。手洗后擦干，若釉面有裂纹或缺口，请及时更换。</p>
+              <div class="goods-bottom">
+                <strong>¥<span>49</span></strong>
+                <button type="button" class="goods-add" data-add="bowl" aria-label="将陶瓷食碗加入购物车"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-6 col-lg-3 collection-tile" data-kind="玩耍">
+          <article class="card goods-card" id="rope" data-item="rope">
+            <div class="collection-photo">
+              <img decoding="async" loading="lazy" src="images/product-2.jpg" alt="棉绳玩具">
+            </div>
+            <div class="collection-content">
+              <h2><a class="stretched-link" href="#rope" aria-haspopup="dialog">棉绳玩具</a></h2>
+              <p>两端绳结都好握，和狗狗各拿一端玩拔河，或是轻轻抛出，等它把这份小礼物送回来。</p>
+              <p hidden>橘白双色 · 24 cm。棉绳编织，适合陪伴互动。玩完收好，出现明显脱线或松散时更换。</p>
+              <div class="goods-bottom">
+                <strong>¥<span>29</span></strong>
+                <button type="button" class="goods-add" data-add="rope" aria-label="将棉绳玩具加入购物车"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-6 col-lg-3 collection-tile" data-kind="日用">
+          <article class="card goods-card" id="bed" data-item="bed">
+            <div class="collection-photo">
+              <img decoding="async" loading="lazy" src="images/product-3.jpg" alt="云朵睡窝">
+            </div>
+            <div class="collection-content">
+              <h2><a class="stretched-link" href="#bed" aria-haspopup="dialog">云朵睡窝</a></h2>
+              <p>四周柔软的围边给下巴留出舒适的搭靠，中间的小窝适合蜷成一团，垫套可以拆下清洗。</p>
+              <p hidden>浅苔绿 · 55 × 45 cm。内垫约 40 × 30 cm，选购前可以量量它蜷身午睡时的长度。拆下外套后冷水轻柔洗涤。</p>
+              <div class="goods-bottom">
+                <strong>¥<span>139</span></strong>
+                <button type="button" class="goods-add" data-add="bed" aria-label="将云朵睡窝加入购物车"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-6 col-lg-3 collection-tile" data-kind="玩耍">
+          <article class="card goods-card" id="wand" data-item="wand">
+            <div class="collection-photo">
+              <img decoding="async" loading="lazy" src="images/product-4.jpg" alt="羽毛逗猫棒">
+            </div>
+            <div class="collection-content">
+              <h2><a class="stretched-link" href="#wand" aria-haspopup="dialog">羽毛逗猫棒</a></h2>
+              <p>木柄轻巧，羽毛沿着地面轻轻掠过，偶尔停在纸箱旁边，给小猫留一点观察和扑抓的时间。</p>
+              <p hidden>原木手柄 · 杆长 40 cm。细绳和羽毛为互动配件，玩耍前请检查连接处，用完放回猫咪够不到的抽屉。</p>
+              <div class="goods-bottom">
+                <strong>¥<span>25</span></strong>
+                <button type="button" class="goods-add" data-add="wand" aria-label="将羽毛逗猫棒加入购物车"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-6 col-lg-3 collection-tile" data-kind="玩耍">
+          <article class="card goods-card" id="scratch" data-item="scratch">
+            <div class="collection-photo">
+              <img src="images/product-5.jpg" alt="猫咪抓板" loading="lazy">
+            </div>
+            <div class="collection-content">
+              <h2><a class="stretched-link" href="#scratch" aria-haspopup="dialog">猫咪抓板</a></h2>
+              <p>细密的瓦楞表面留住磨爪的手感。把抓板放在猫咪睡醒后常走的路上，方便它伸个懒腰。</p>
+              <p hidden>原色瓦楞纸 · 45 × 23 cm。两面均可使用，适合放在干燥平整的地面。日常用软刷清理纸屑，避开潮湿的角落。</p>
+              <div class="goods-bottom">
+                <strong>¥<span>39</span></strong>
+                <button type="button" class="goods-add" data-add="scratch" aria-label="将猫咪抓板加入购物车"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-6 col-lg-3 collection-tile" data-kind="日用">
+          <article class="card goods-card" id="harness" data-item="harness">
+            <div class="collection-photo">
+              <img src="images/product-6.jpg" alt="宠物胸背带" loading="lazy">
+            </div>
+            <div class="collection-content">
+              <h2><a class="stretched-link" href="#harness" aria-haspopup="dialog">宠物胸背带</a></h2>
+              <p>可调节的织带配上轻便扣具，穿戴和收纳都很方便。出门散步前，记得先量好伙伴的胸围。</p>
+              <p hidden>可调节 · 胸围 35–48 cm。沿前腿后方胸部最宽的位置量一圈。到店可试穿，确认扣具闭合且活动顺畅后再出门。</p>
+              <div class="goods-bottom">
+                <strong>¥<span>79</span></strong>
+                <button type="button" class="goods-add" data-add="harness" aria-label="将宠物胸背带加入购物车"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-6 col-lg-3 collection-tile" data-kind="日用">
+          <article class="card goods-card" id="brush" data-item="brush">
+            <div class="collection-photo">
+              <img src="images/product-7.jpg" alt="针梳" loading="lazy">
+            </div>
+            <div class="collection-content">
+              <h2><a class="stretched-link" href="#brush" aria-haspopup="dialog">针梳</a></h2>
+              <p>圆润的握柄贴合手心，梳面小巧，方便分区打理浮毛。每天拿出几分钟，陪它享受安静时光。</p>
+              <p hidden>短柄款 · 全长 17 cm。从容易梳开的地方开始轻轻梳理，碰到打结处不要拉扯。使用后清掉梳面上的毛发。</p>
+              <div class="goods-bottom">
+                <strong>¥<span>35</span></strong>
+                <button type="button" class="goods-add" data-add="brush" aria-label="将针梳加入购物车"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-6 col-lg-3 collection-tile" data-kind="吃喝">
+          <article class="card goods-card" id="bottle" data-item="bottle">
+            <div class="collection-photo">
+              <img src="images/product-8.jpg" alt="便携水壶" loading="lazy">
+            </div>
+            <div class="collection-content">
+              <h2><a class="stretched-link" href="#bottle" aria-haspopup="dialog">便携水壶</a></h2>
+              <p>把水壶和小水碗装进同一个包里，按键就能往饮水槽中放水，散步途中也可以轻松补水。</p>
+              <p hidden>一体饮水槽 · 350 mL。按下按钮倾斜出水，收纳前将水槽倒空并锁好开关。外出回来后拆开冲洗、晾干。</p>
+              <div class="goods-bottom">
+                <strong>¥<span>59</span></strong>
+                <button type="button" class="goods-add" data-add="bottle" aria-label="将便携水壶加入购物车"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <dialog class="collection-dialog goods-detail" aria-labelledby="goods-title">
+      <button type="button" class="collection-close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      <img decoding="async" loading="lazy" src="images/product-1.jpg" alt="陶瓷食碗">
+      <div class="goods-info">
+        <h2 id="goods-title"></h2>
+        <p></p>
+        <p></p>
+        <button type="button" class="btn btn-primary" data-add=""></button>
+      </div>
+    </dialog>
+    <dialog class="collection-dialog cart" aria-labelledby="cart-title">
+      <button type="button" class="collection-close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      <h2 id="cart-title">我的购物车</h2>
+      <p class="cart-feedback" role="status">购物车还是空的，去挑件好物吧。</p>
+      <ul class="cart-list"></ul>
+      <div class="cart-summary" hidden>
+        <p>合计 <strong aria-live="polite"></strong></p>
+        <button type="button" class="btn btn-primary">模拟结账</button>
+        <small>课程演示，不会生成真实订单或扣款。</small>
+      </div>
+      <button class="btn btn-outline-primary cart-continue" type="button">继续逛逛</button>
+    </dialog>
+    <template id="cart-item">
+      <li>
+        <img decoding="async" loading="lazy" alt="">
+        <div>
+          <h3></h3>
+          <span></span>
+        </div>
+        <div class="cart-quantity">
+          <button type="button" data-change="-1" aria-label="减少"><svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg></button>
+          <output></output>
+          <button type="button" data-change="1" aria-label="增加"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+        </div>
+        <button type="button" class="cart-remove" data-change="0" aria-label="移除"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </li>
+    </template>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="index.html" class="brand" aria-label="尾巴来信首页"><img src="images/logo.svg" alt=""><span>尾巴来信<small>TAIL LETTER</small></span></a>
+      <div>
+        <nav aria-label="页脚导航">
+          <a href="about.html">关于我们</a>
+          <a href="contact.html">联系预约</a>
+          <a href="list.html#saved">我的收藏</a>
+          <a href="blog.html">养宠百科</a>
+        </nav>
+        <p>hello@tailletter.example　<span>每日 10:00 – 20:00</span></p>
+        <small>© 2026 TAIL LETTER　个人作品 · 仅供展示</small>
+      </div>
+      <img decoding="async" loading="lazy" class="signature" src="images/sign.jpg" alt="小猫小狗从信封里探出脑袋">
+    </div>
+  </footer>
+  <button type="button" class="to-top" aria-label="回到顶部" hidden><svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg></button>
+  <div id="feedback" role="status" aria-live="polite"></div>
+</body>
+</html>
