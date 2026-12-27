@@ -1,6 +1,6 @@
 #moon,.save-card,#draw{color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:30px;padding:8px 15px;font-weight:650;font-size:14px}
 #moon{width:38px;height:38px;font:24px/1 system-ui;padding:0;margin-left:8px}
-#moon:hover,.save-card:hover,#draw:hover{border-color:var(--accent);color:var(--accent)}
+#moon:hover,.save-card:hover,#draw:hover{border-color:var(--accent);color:var(--accent-text)}
 .envelope{display:flex;align-items:center;gap:24px;border-radius:20px;background:var(--cream);padding:26px 30px;position:relative;overflow:hidden}
 .envelope:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:repeating-linear-gradient(120deg,#d56b37 0 12px,transparent 12px 22px,#79968c 22px 34px,transparent 34px 44px)}
 .postbox{margin-top:32px}
@@ -11,12 +11,56 @@
 .mail-actions{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:end;flex-shrink:0}
 .mail-actions .btn{font-size:14px;padding:9px 16px;border-radius:30px}
 .profile-letter .save-card{margin-bottom:16px}
-.footprint{position:fixed;z-index:3000;pointer-events:none;color:#e55643;font:32px/1 system-ui;width:26px;height:26px;animation:fly .68s ease-out forwards}
+.footprint{position:fixed;z-index:3000;pointer-events:none;color:#e55643;font:32px/1 system-ui;width:26px;height:26px;animation:footprint-rise .68s ease-out forwards}
 .footprint:empty{background:url(../images/paw.svg) center/contain no-repeat}
-@keyframes fly{from{transform:translate(-50%,-60%) rotate(-16deg) scale(.6)}40%{opacity:1}to{transform:translate(-50%,-220%) rotate(10deg) scale(1.2);opacity:0}}
+@keyframes footprint-rise{from{transform:translate(-50%,-60%) rotate(-16deg) scale(.6)}40%{opacity:1}to{transform:translate(-50%,-220%) rotate(10deg) scale(1.2);opacity:0}}
 html.night{color-scheme:dark;--paper:#211d1c;--ink:#fff0dd;--muted:#d6bda5;--cream:#342a26;--line:#695449;--accent:#ffad72;--bs-body-color:#fff0dd;--bs-body-bg:#211d1c}
 .night .site-top,.night #main-menu,.night .site-footer{background:var(--paper)}
-.night .hero-photo{filter:brightness(.64);mask-image:linear-gradient(to right,transparent,#000 65%,transparent 102%)}
+/* 夜间照片与横幅共享暖色背景，主体保留原有亮度。 */
+.night .hero-photo { filter: brightness(.95); }
+.night .hero-photo[src$="banner-2.jpg"] { filter: brightness(.92); }
+.night .hero-photo[src$="banner-3.jpg"] { filter: brightness(.94); }
+@media (min-width: 768px) {
+  .night .hero-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0 -50vw 0 24%;
+    background: radial-gradient(ellipse min(52vw,645px) 670px at min(53vw,660px) 52%,
+      #e0baa0 0%, #ba957a 38%, #715546 61%, #392d27 83%, transparent 100%);
+  }
+  .night .hero-photo {
+    --glow: radial-gradient(ellipse 42% 98% at 46% 53%, #000 34%, #000f 42%, #000e 50%, #000a 61%, #0005 75%, #0001 91%, transparent);
+    --companion: radial-gradient(ellipse 21% 72% at 79% 53%, #000 32%, #000e 50%, #0008 68%, #0002 88%, transparent);
+    -webkit-mask-image: var(--glow), var(--companion);
+    mask-image: var(--glow), var(--companion);
+  }
+  .night .hero-photo[src$="banner-2.jpg"],
+  .night .hero-photo[src$="banner-3.jpg"] {
+    --glow: radial-gradient(ellipse 49% 100% at 50% 51%, #000 30%, #000e 48%, #0008 65%, #0002 86%, transparent);
+    --companion: radial-gradient(ellipse 36% 86% at 64% 52%, #000 34%, #000e 51%, #0007 72%, transparent);
+  }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .night .hero-photo { height: 100%; bottom: 0; object-fit: cover; object-position: center; }
+}
+@media (max-width: 767.98px) {
+  .night .hero {
+    background: radial-gradient(ellipse min(84vw,430px) min(54vw,276px) at 50% calc(100% - 37px - min(39vw,200px)),
+      #dfbda2 35%, #af886d 56%, #584235 76%, #322722 89%, transparent 100%);
+  }
+  .night .hero-stage {
+    padding-bottom: min(6vw,30px);
+  }
+  .night .hero-photo {
+    margin-top: min(10vw,50px);
+    --portrait: radial-gradient(ellipse 50% 72% at 50% 48%, #000 45%, #000e 64%, #0006 83%, #0001 96%, transparent 100%);
+    --ends: linear-gradient(transparent, #0002 3%, #0009 8%, #000e 14%, #000 20%, #000 83%, #000e 90%, #0006 96%, transparent);
+    -webkit-mask-image: var(--portrait), var(--ends);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--portrait), var(--ends);
+    mask-composite: intersect;
+  }
+}
 .night .hero-copy{text-shadow:0 1px 5px #211d1c}
 .night .hero-label,.night .eyebrow{color:var(--accent)!important}
 .night .nav-link,.night .navbar-nav .nav-link,.night input,.night select,.night textarea{color:var(--ink)}
@@ -24,4 +68,45 @@ html.night{color-scheme:dark;--paper:#211d1c;--ink:#fff0dd;--muted:#d6bda5;--cre
 @media(max-width:991px){.envelope{display:grid;grid-template-columns:auto 1fr;gap:16px}.mail-actions{grid-column:1/-1;justify-content:start;margin:0}.site-top .navbar{padding-inline:12px}}
 @media(max-width:575px){.envelope{padding:20px 14px;gap:12px}#stamp{width:62px;height:68px}#words{font-size:14px}#sender{font-size:18px}.mail-actions{gap:5px}.mail-actions>*:is(button,a.btn){font-size:13px;padding:9px 10px}#moon{width:32px;height:32px;font-size:21px;margin-left:5px}.booking{padding:7px 9px}.booking .icon{display:none}.form-control,.form-select{font-size:16px}.site-footer nav{flex-wrap:wrap;justify-content:center}}
 @media(max-width:370px){.site-top .brand img{width:32px}.site-top .brand{font-size:16px}.navbar-toggler{padding:5px}.postbox{padding-inline:10px}}
-html.night{--panel:#352e2a;--tone:#ffc190}
+html.night{--panel:#352e2a;--tone:#ffc190;--accent-text:#ffad72;--focus-ring:#ffbd83}
+.night .pet-tabs button[aria-pressed="true"],
+.night .service-choice input:checked + span {
+  color: #402818;
+  background: var(--accent);
+  font-weight: 700;
+}
+.night .site-top .nav-link[aria-current] { color: var(--accent-text); }
+.night .btn-dark:is(:hover,:focus,:active) {
+  color: var(--paper);
+  background-color: #ffc190;
+  border-color: transparent;
+}
+.night .form-control:focus { border-color: var(--focus-ring); }
+.night .form-control:disabled { color: var(--muted); background-color: var(--paper); }
+.night .slide-controls button::before { border-color: var(--accent); }
+.night .slide-controls .slide-toggle.stopped::before { border-color: transparent transparent transparent var(--accent); }
+.night .slide-controls .slide-toggle:not(.stopped)::before { border-block-color: transparent; }
+
+
+/* 夜间仅显示手绘图案轮廓，保留原图颜色。 */
+.night .shortcuts img { mix-blend-mode: normal; -webkit-mask: var(--art) center/100% 100% no-repeat; mask: var(--art) center/100% 100% no-repeat; }
+.night .shortcuts img[src$="service-1.jpg"] { --art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20465%20387%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M83%20210%20Q87%20202%20104%20202%20L149%20201%20144%20183%20Q114%20200%2096%20167%20Q69%20159%2085%20128%20Q81%20115%20110%20103%20L132%2080%20Q122%2070%20155%2070%20Q182%2044%20191%2047%20Q220%2030%20242%2038%20Q270%2032%20297%2057%20Q318%2048%20321%2063%20L351%2087%20Q391%20106%20368%20139%20Q361%20166%20331%20163%20L328%20171%20342%20187%20381%20182%20Q405%20182%20406%20213%20L416%20321%20Q416%20340%20399%20341%20L104%20362%20Q78%20364%2077%20344%20L67%20242%20Q65%20219%2083%20210%20M358%2062%20Q365%2013%20377%2032%20L364%2065Z%20M381%2073%20Q405%2030%20412%2046%20Q411%2052%20385%2076Z%20M395%2089%20Q434%2062%20429%2082%20L396%2094Z%20M62%20337%20Q17%20312%2039%20296%20Q52%20294%2063%20332Z%20M54%20352%20Q2%20345%2020%20332%20Q36%20326%2056%20350Z%22/%3E%3C/svg%3E"); }
+.night .shortcuts img[src$="service-2.jpg"] { --art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20465%20387%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M46%20219%20C13%20211%2027%20176%2089%20175%20Q105%20140%20140%20150%20Q144%20103%20196%20114%20C202%2064%20284%2067%20277%20120%20Q315%20114%20319%20150%20C393%20139%20417%20180%20371%20198%20L346%20276%20Q336%20304%20310%20320%20C340%20356%20273%20374%20273%20328%20Q208%20346%20134%20327%20C138%20376%2063%20354%2098%20320%20Q68%20308%2061%20277Z%20M64%20113a24%2024%200%201%200%2048%200a24%2024%200%201%200%20-48%200%20M270%2039a27%2027%200%201%200%2054%200a27%2027%200%201%200%20-54%200%20M324%2096a23%2023%200%201%200%2046%200a23%2023%200%201%200%20-46%200%20M361%20288a26%2026%200%201%200%2052%200a26%2026%200%201%200%20-52%200%22/%3E%3C/svg%3E"); }
+.night .shortcuts img[src$="service-3.jpg"] { --art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20465%20387%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M90%20196%20Q58%20224%2051%20190%20Q48%20179%2067%20168%20L204%2064%20Q226%2045%20251%2064%20L390%20167%20C408%20182%20391%20215%20369%20197%20L361%20192%20361%20304%20Q369%20303%20377%20328%20Q373%20260%20398%20262%20Q412%20264%20380%20320%20Q378%20335%20388%20313%20C423%20274%20443%20312%20411%20322%20L385%20350%20Q430%20313%20444%20334%20Q447%20345%20397%20355%20L414%20337%20379%20362%20322%20370%2068%20363%20Q17%20337%2018%20332%20Q18%20311%2053%20331%20L69%20349%20Q58%20304%2038%20299%20Q6%20290%2019%20281%20Q39%20270%2065%20315%20Q30%20245%2056%20248%20Q75%20250%2065%20307%20L70%20335%20Q75%20275%2091%20280Z%22/%3E%3C/svg%3E"); }
+.night .shortcuts img[src$="service-4.jpg"] { --art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20465%20387%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M47%20357%20Q30%20348%2025%20335%20Q20%20315%2037%20267%20L41%20190%20Q43%20164%2061%20166%20C24%2079%20160%2039%20187%20131%20L203%20107%20Q198%20103%20201%2097%20C165%2065%20227%2010%20266%2036%20C301%2052%20292%2093%20257%20106%20L232%20125%20222%20141%20Q258%20131%20279%20162%20L303%20128%20C277%2081%20341%2057%20351%2099%20C401%2088%20396%20164%20347%20152%20L335%20172%20Q357%20175%20353%20203%20L347%20264%20Q370%20361%20307%20365%20Q144%20378%2047%20357Z%20M355%2048%20Q355%208%20367%2012%20Q376%2013%20359%2049Z%20M376%2056%20Q399%2012%20405%2034%20L381%2058Z%20M390%2073%20Q421%2048%20421%2067%20L392%2075Z%20M362%20343%20Q363%20282%20390%20287%20Q405%20292%20364%20344Z%20M373%20350%20Q406%20299%20426%20317%20Q434%20333%20373%20350Z%22/%3E%3C/svg%3E"); }
+.night .shortcuts a + a::before { border-color: #a8876a66; }
+.night .visit-banner { background: linear-gradient(115deg,#49362d,#302522); }
+.night .visit-banner .btn-dark {
+  background: #ffad72;
+  color: #402818;
+  border-color: transparent;
+}
+.night .visit-banner .btn-dark:is(:hover,:focus-visible) { background: #ffc08f; }
+.night .visit-banner .btn-dark:focus-visible { outline: 2px solid #fff0dd; outline-offset: 4px; }
+.night .visit-banner .btn-dark .icon { transition: transform .2s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .night .visit-banner .btn-dark:hover .icon { transform: translateX(4px); }
+}
+@media (max-width: 767.98px) {
+  .night .shortcuts a { gap: 8px; }
+}
