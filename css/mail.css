@@ -15,7 +15,7 @@
 .footprint:empty{background:url(../images/paw.svg) center/contain no-repeat}
 @keyframes footprint-rise{from{transform:translate(-50%,-60%) rotate(-16deg) scale(.6)}40%{opacity:1}to{transform:translate(-50%,-220%) rotate(10deg) scale(1.2);opacity:0}}
 html.night{color-scheme:dark;--paper:#211d1c;--ink:#fff0dd;--muted:#d6bda5;--cream:#342a26;--line:#695449;--accent:#ffad72;--bs-body-color:#fff0dd;--bs-body-bg:#211d1c}
-.night .site-top,.night #main-menu,.night .site-footer{background:var(--paper)}
+.night .site-top,.night #main-menu{background:var(--paper)}
 /* 夜间照片与横幅共享暖色背景，主体保留原有亮度。 */
 .night .hero-photo { filter: brightness(.95); }
 .night .hero-photo[src$="banner-2.jpg"] { filter: brightness(.92); }
