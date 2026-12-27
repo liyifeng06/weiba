@@ -26,9 +26,37 @@ function toast(message) {
       opener.focus();
     }
   });
-  window.matchMedia('(min-width: 992px)').addEventListener('change', () => toggle(false));
+  // 窄屏时让菜单跟在开关后面，Tab 和 Shift+Tab 都按实际操作顺序移动。
+  const wide = window.matchMedia('(min-width: 992px)');
+  const booking = opener.parentElement.querySelector('.booking');
+  function placeMenu() {
+    const menuFocused = menu.contains(document.activeElement);
+    toggle(false);
+    if (wide.matches) booking.before(menu);
+    else opener.after(menu);
+    if (menuFocused && !wide.matches) opener.focus();
+  }
+  placeMenu();
+  wide.addEventListener('change', placeMenu);
+  document.addEventListener('focusin', event => {
+    if (menu.classList.contains('is-open') && !menu.contains(event.target) && event.target !== opener) {
+      toggle(false);
+    }
+  });
+
+  // 随页脚上移，在小屏幕上给网址、营业时间和版权信息留出空间。
   const top = document.querySelector('.to-top');
-  window.addEventListener('scroll', () => { top.hidden = scrollY < 550; }, { passive: true });
+  const footer = document.querySelector('.site-footer');
+  function positionTop() {
+    const bottom = Math.max(25, window.innerHeight - footer.getBoundingClientRect().top + 24);
+    top.hidden = scrollY < 550 || bottom + 125 > window.innerHeight;
+    top.style.bottom = Math.ceil(bottom) + 'px';
+  }
+  window.addEventListener('scroll', positionTop, { passive: true });
+  window.addEventListener('resize', positionTop);
+  window.addEventListener('pageshow', positionTop);
+  if (window.ResizeObserver) new ResizeObserver(positionTop).observe(document.body);
+  positionTop();
   top.onclick = () => {
     window.scrollTo(0, 0);
     document.querySelector('.brand').focus({ preventScroll: true });
@@ -198,79 +226,12 @@ function toast(message) {
   });
 })();
 
-// 首封来信随 HTML 一起显示，其余档案由详情链接中的编号选择。
+// 每封来信的内容和分享信息均在独立页面内，脚本仅负责切换相册。
 (function () {
   const profile = document.querySelector('.pet-profile');
   if (!profile) return;
-  const others = {
-    2: {
-      name: '奶糖', tags: ['布偶猫', '8 个月', '女孩', '喜欢晒太阳'], price: 3680,
-      life: '蓝眼睛的布偶猫奶糖在窗边仰头看花',
-      note: '我有点慢热。新朋友来时，我会先躲在靠垫后面看一会儿。等你不再盯着我看，我就会绕到身旁，闻一闻你的衣袖。',
-      tip: '第一次见面，请在窗边给我留个位置。等我主动靠近，就轻轻挠挠下巴。梳子也可以带来，我喜欢边晒太阳边梳毛。'
-    },
-    3: {
-      name: '卷卷', tags: ['贵宾犬', '5 个月', '女孩', '喜欢找玩具'], price: 2280,
-      life: '卷卷趴在沙发上，前爪抱住毛线球',
-      note: '我喜欢把玩具一件件放进小篮子，偶尔也会把你刚脱下的袜子收进去。每次听到夸奖，我都会抬起一只前爪等你击掌。',
-      tip: '见面时带上一件小玩具吧。先让我看清它，再把它藏在布巾下面。陪我玩几轮就好，剩下的时间，我们可以一起坐着看窗外。'
-    },
-    4: {
-      name: '团子', tags: ['英短猫', '10 个月', '男孩', '喜欢听音乐'], price: 2980,
-      life: '团子把前爪搭在布篮的边缘',
-      note: '我是一只银渐层，爱听轻轻的吉他声。你在客厅练琴的时候，我会在旁边找块软垫趴好，一直待到最后一个音符落下。',
-      tip: '如果你也喜欢安静，可以坐在我的小垫子旁边。比起被人抱起来，我更喜欢自己选位置。也许没过多久，你就会发现腿上多了个我。'
-    },
-    5: {
-      name: '小麦', tags: ['金毛犬', '7 个月', '男孩', '喜欢散步'], price: 3280,
-      life: '小麦在毛毯上枕着前爪休息',
-      note: '我一看到熟悉的朋友，就忍不住摇着尾巴凑过去。最近我在学着安静等候，可以坐在门边等你系好鞋带，再一起出门。',
-      tip: '见面时，先让我在空地上闻闻周围的气味，再叫叫我的名字。等我回头看你时，我们就可以一前一后绕着小院走一圈。'
-    },
-    6: {
-      name: '橙子', tags: ['橘白猫', '9 个月', '女孩', '喜欢钻纸箱'], price: 980,
-      life: '橙子从软毯下探出脑袋',
-      note: '在我眼里，每个纸箱都可以变成一间小屋。早晨我喜欢在屋里听鸟鸣，到了傍晚，就趴在窗口等那只会跳舞的羽毛玩具。',
-      tip: '把逗猫棒在小窗口前慢慢晃一晃，等我出爪时记得让我抓住几次。忙完这一轮，我们就可以一起靠在纸箱边上打个盹。'
-    },
-    7: {
-      name: '云朵', tags: ['比熊犬', '6 个月', '女孩', '喜欢听故事'], price: 1980,
-      life: '云朵趴在毛绒兔子玩具旁边',
-      note: '我是一只爱跟脚的小比熊。你起身去拿水，我也想陪着走几步。晚饭后的散步不用太赶，我还要和路边的老朋友打招呼。',
-      tip: '第一次来见我时，带一块柔软的小毯子就好。坐好以后喊一声“云朵”，等我靠近了，我们就开始交换今天的小故事。'
-    },
-    8: {
-      name: '墨点', tags: ['奶牛猫', '7 个月', '男孩', '喜欢追羽毛'], price: 880,
-      life: '墨点蹲在阳光洒进来的窗台上',
-      note: '客厅里最高的那层小平台是我的瞭望台。在那里，我能看到窗外的小鸟，也能看见你打开玩具抽屉时露出的一点羽毛。',
-      tip: '你可以坐在地毯上，把羽毛棒慢慢贴着地面移动。我会从架子上跑下来找你。玩累了，我就把爪子收起来，安静地趴在你身边。'
-    }
-  };
-
   const large = profile.querySelector('.album-large img');
   const thumbnails = profile.querySelectorAll('figcaption button');
-  const id = Number(new URLSearchParams(location.search).get('pet'));
-  const pet = others[id];
-  if (pet) {
-    document.title = pet.name + '的来信 · 尾巴来信';
-    profile.querySelector('.profile-nav a:last-child').href = 'detail.html?pet=' + (id % 8 + 1);
-    profile.querySelector('.eyebrow').textContent = 'Tail letter · 0' + id + ' / 08';
-    profile.querySelector('h1').textContent = pet.name;
-    profile.querySelectorAll('.profile-tags li').forEach((tag, index) => { tag.textContent = pet.tags[index]; });
-    const paragraphs = profile.querySelectorAll('.profile-letter section p');
-    paragraphs[0].textContent = pet.note;
-    paragraphs[1].textContent = pet.tip;
-    profile.querySelector('.profile-meet strong').textContent = '¥' + pet.price;
-    profile.querySelector('.profile-meet a').href = 'contact.html?service=meet&pet=' + encodeURIComponent(pet.name);
-    const favorite = profile.querySelector('[data-favorite]');
-    favorite.dataset.favorite = id;
-    favorite.setAttribute('aria-label', '收藏' + pet.name);
-    thumbnails.forEach((button, index) => {
-      const image = button.querySelector('img');
-      image.src = 'images/' + (index ? 'life-' : 'pet-') + id + '.jpg';
-      image.alt = index ? pet.life : pet.tags[0] + pet.name + '的肖像';
-    });
-  }
 
   function showPhoto(button) {
     const photo = button.querySelector('img');
@@ -280,7 +241,6 @@ function toast(message) {
   }
 
   thumbnails.forEach(button => button.addEventListener('click', () => showPhoto(button)));
-  if (pet) showPhoto(thumbnails[0]);
 })();
 
 // 服务分类、费用估算与模拟预约
@@ -454,32 +414,39 @@ function toast(message) {
 
   const detail = page.querySelector('.goods-detail');
   const items = Array.from(page.querySelectorAll('.goods-card'));
-  function readMore(id) {
-    const story = document.getElementById(id);
-    if (story && story.matches('.journal')) {
-      story.showModal();
-      story.scrollTop = 0;
-      return;
-    }
+  // 让地址栏和弹窗共用同一个内容编号，刷新、复制链接及前进后退可恢复同一项。
+  function syncDialog() {
+    const id = location.hash.slice(1);
+    const story = id ? document.getElementById(id) : null;
     const item = items.find(card => card.dataset.item === id);
-    if (!item) return;
-    detail.querySelector('img').src = item.querySelector('img').src;
-    detail.querySelector('img').alt = item.querySelector('img').alt;
-    detail.querySelector('h2').textContent = item.querySelector('h2').textContent;
-    const notes = item.querySelectorAll('p');
-    detail.querySelectorAll('p').forEach((p, i) => p.textContent = notes[i].textContent);
-    const add = detail.querySelector('[data-add]');
-    add.dataset.add = id;
-    add.textContent = item.querySelector('strong').textContent + ' · 加入购物车';
-    detail.showModal();
-    detail.scrollTop = 0;
+    const target = item ? detail : story?.matches('.journal') ? story : null;
+    page.querySelectorAll('.collection-dialog[open]').forEach(dialog => {
+      if (dialog !== target && !dialog.matches('.cart')) dialog.close();
+    });
+    if (!target || (target.open && target.dataset.route === id)) return;
+    if (item) {
+      const photo = item.querySelector('img');
+      detail.querySelector('img').src = photo.src;
+      detail.querySelector('img').alt = photo.alt;
+      detail.querySelector('h2').textContent = item.querySelector('h2').textContent;
+      const notes = item.querySelectorAll('p');
+      detail.querySelectorAll('p').forEach((p, i) => p.textContent = notes[i].textContent);
+      const add = detail.querySelector('[data-add]');
+      add.dataset.add = id;
+      add.textContent = item.querySelector('strong').textContent + ' · 加入购物车';
+    }
+    target.dataset.route = id;
+    if (!target.open) target.showModal();
+    target.scrollTop = 0;
   }
-
   page.querySelectorAll('.collection-tile a').forEach(link => {
     link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      readMore(link.hash.slice(1));
+      if (location.hash !== link.hash) {
+        history.pushState({ openedHere: link.hash }, '', link.hash);
+      }
+      syncDialog();
     });
   });
   page.querySelectorAll('.collection-dialog').forEach(dialog => {
@@ -490,26 +457,26 @@ function toast(message) {
       if (event.clientX < box.left || event.clientX > box.right ||
           event.clientY < box.top || event.clientY > box.bottom) dialog.close();
     });
+    dialog.addEventListener('close', () => {
+      if (dialog.open || !dialog.dataset.route || location.hash.slice(1) !== dialog.dataset.route) return;
+      // 直接分享进来的链接只清除锚点，不能把访客带回上一个网站。
+      if (history.state?.openedHere === location.hash) history.back();
+      else history.replaceState(null, '', location.href.split('#')[0]);
+    });
   });
-  // 从首页进入时，用地址中的锚点找到对应商品或文章。
-  if (location.hash) readMore(location.hash.slice(1));
+  window.addEventListener('hashchange', syncDialog);
+  window.addEventListener('pageshow', syncDialog);
+  syncDialog();
   if (!detail) return;
 
   // 只在本地保存每件商品的数量，金额和名称以当前页面为准。
   const key = 'tail-letter-cart';
   const cart = page.querySelector('.cart');
   const feedback = cart.querySelector('.cart-feedback');
-  let saved = {};
-  try {
-    saved = JSON.parse(localStorage.getItem(key)) || {};
-  } catch {
-    // 浏览器禁用本地存储时，本次浏览仍可使用购物车。
-  }
   const goods = items.map(item => {
     const id = item.dataset.item;
     const name = item.querySelector('h2').textContent;
     const price = Number(item.querySelector('strong span').textContent);
-    const qty = Number.isInteger(saved[id]) ? Math.min(99, Math.max(0, saved[id])) : 0;
     const row = page.querySelector('#cart-item').content.firstElementChild.cloneNode(true);
     row.querySelector('img').src = item.querySelector('img').src;
     row.querySelector('h3').textContent = name;
@@ -519,25 +486,25 @@ function toast(message) {
       button.onclick = () => {
         const change = Number(button.dataset.change);
         const product = goods.find(entry => entry.id === id);
-        product.qty = change ? product.qty + change : 0;
-        updateCart();
-        if (!product.qty) cart.querySelector('.cart-continue').focus();
+        changeCart(() => {
+          if (!product.qty) return;
+          product.qty = change ? Math.min(99, Math.max(1, product.qty + change)) : 0;
+          if (!product.qty) cart.querySelector('.cart-continue').focus();
+        });
       };
     });
     cart.querySelector('.cart-list').append(row);
-    return { id, name, price, qty, row };
+    return { id, name, price, qty: 0, row };
   });
 
-  function updateCart() {
-    const counts = {};
+  function renderCart() {
     let total = 0;
     let count = 0;
-    goods.forEach(({ id, price, qty, row }) => {
+    goods.forEach(({ price, qty, row }) => {
       row.hidden = !qty;
       row.querySelector('output').textContent = qty;
       row.querySelector('[data-change="-1"]').disabled = qty <= 1;
       row.querySelector('[data-change="1"]').disabled = qty >= 99;
-      counts[id] = qty;
       count += qty;
       total += price * qty;
     });
@@ -546,37 +513,86 @@ function toast(message) {
     cart.querySelector('.cart-summary strong').textContent = '¥' + total;
     feedback.hidden = !!count;
     feedback.textContent = '购物车还是空的，去挑件好物吧。';
-    try {
-      localStorage.setItem(key, JSON.stringify(counts));
-    } catch {
-      // 存储不可用时，继续使用内存中的数量。
-    }
   }
+
+  // 读取和渲染不写回，防止标签页互相触发 storage 事件。
+  let persistent = true;
+  function readCart() {
+    if (!persistent) return;
+    let raw;
+    try { raw = localStorage.getItem(key); }
+    catch { persistent = false; return; }
+    let saved;
+    try { saved = JSON.parse(raw); }
+    catch { saved = null; }
+    goods.forEach(product => {
+      const qty = saved?.[product.id];
+      product.qty = Number.isInteger(qty) ? Math.min(99, Math.max(0, qty)) : 0;
+    });
+  }
+  function syncCart() {
+    readCart();
+    renderCart();
+  }
+  function changeCart(change) {
+    function applyChange() {
+      readCart();
+      const message = change();
+      if (persistent) {
+        const counts = Object.fromEntries(goods.map(product => [product.id, product.qty]));
+        try { localStorage.setItem(key, JSON.stringify(counts)); }
+        catch { persistent = false; }
+      }
+      renderCart();
+      if (message) {
+        feedback.hidden = false;
+        feedback.textContent = message;
+      }
+    }
+    // 同一站点的标签页串行更新；不支持 Web Locks 时仍先读取最新数量。
+    if (navigator.locks && persistent) {
+      navigator.locks.request(key, applyChange).catch(error => {
+        if (error.name === 'SecurityError') applyChange();
+        else throw error;
+      });
+    } else applyChange();
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) syncCart();
+  });
+  window.addEventListener('pageshow', syncCart);
 
   page.querySelectorAll('[data-add]').forEach(button => {
     button.onclick = () => {
       const product = goods.find(entry => entry.id === button.dataset.add);
       if (detail.open) detail.close();
-      if (product.qty >= 99) return toast('每件好物最多添加 99 件');
-      product.qty += 1;
-      updateCart();
-      toast(product.name + '已加入购物车');
+      changeCart(() => {
+        if (product.qty >= 99) return toast('每件好物最多添加 99 件');
+        product.qty += 1;
+        toast(product.name + '已加入购物车');
+      });
     };
   });
   page.querySelector('.cart-launch').onclick = () => {
-    feedback.textContent = '购物车还是空的，去挑件好物吧。';
+    syncCart();
     cart.showModal();
     cart.scrollTop = 0;
   };
   cart.querySelector('.cart-continue').onclick = () => cart.close();
   cart.querySelector('.cart-summary button').onclick = () => {
-    const total = cart.querySelector('.cart-summary strong').textContent;
-    goods.forEach(product => product.qty = 0);
-    updateCart();
-    feedback.textContent = '已完成模拟结账，合计 ' + total + '。未实际扣款。';
-    cart.querySelector('.cart-continue').focus();
+    const displayed = goods.map(product => product.qty);
+    changeCart(() => {
+      if (goods.some((product, i) => product.qty !== displayed[i])) {
+        return '购物车已更新，请核对后再结账';
+      }
+      const total = goods.reduce((sum, product) => sum + product.qty * product.price, 0);
+      if (!total) return;
+      goods.forEach(product => product.qty = 0);
+      cart.querySelector('.cart-continue').focus();
+      return '已完成模拟结账，合计 ¥' + total + '。未实际扣款。';
+    });
   };
-  updateCart();
+  syncCart();
 })();
 
 // 不同页面只共享宠物编号。返回上一页时同步邮票和收藏筛选。

@@ -51,7 +51,7 @@
       q('#sender').textContent = names[id] + '写给你的信';
       q('#words').textContent = letters[id];
       q('#postdate').textContent = (id === today ? '每日来信' : '缘分签') + '  /  ' + (now.getMonth()+1) + ' 月 ' + now.getDate() + ' 日';
-      q('#meet').href = 'detail.html?pet=' + (id+1);
+      q('#meet').href = 'pet-' + (id+1) + '.html';
       q('#meet').textContent = '去见' + names[id];
       q('#draw').textContent = id === today ? '抽缘分签' : '回到今日来信';
     }
